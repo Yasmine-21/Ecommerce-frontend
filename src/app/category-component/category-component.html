@@ -1,0 +1,26 @@
+<nav class="nav-menu">
+  <ul class="menu">
+
+    <li class="home">
+      <a
+        routerLink="/home"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        Accueil
+      </a>
+    </li>
+
+    @for (cat of categories; track cat.id) {
+      <li>
+        <a
+          [routerLink]="['/products/category', cat.id]"
+          routerLinkActive="active"
+        >
+          {{ cat.nameCat }}
+        </a>
+      </li>
+    }
+
+  </ul>
+</nav>

@@ -1,0 +1,61 @@
+@if (isOpen) {
+  <div class="cart-backdrop" (click)="closeCart()"></div>
+  
+  <div class="cart-overlay" [class.open]="true">
+    <div class="cart-header">
+      <h2>Panier ({{ products.length }})</h2>
+      <button class="close-btn" (click)="closeCart()">✕</button>
+    </div>
+
+    
+    @if (products.length === 0) {
+      <div class="empty-cart">
+        <p>Votre panier est vide</p>
+        <span>Découvrez notre collection et ajoutez des articles</span>
+        <button class="btn-continue" (click)="continueShopping()">Continuer mes achats</button>
+      </div>
+    }
+
+   
+    @if (products.length > 0) {
+      <div class="cart-items">
+        @for (p of products; track p.id) {
+          <div class="cart-item">
+            <img [src]="p.image" [alt]="p.name">
+            <div class="item-info">
+              <h4>{{p.name}}</h4>
+              <span class="category">{{p.category}}</span>
+              
+              <div class="quantity">
+                <button (click)="changeQuantity(p, false)">−</button>
+                <span>{{p.quantity}}</span>
+                <button (click)="changeQuantity(p, true)">+</button>
+              </div>
+            </div>
+            <div class="item-price">
+              {{ p.price * p.quantity | number:'1.2-2' }} TND
+             
+              <button class="delete" (click)="removeProduct(p.id)">🗑️</button>
+            </div>
+          </div>
+        }
+
+        <div class="cart-summary">
+          <div>
+            <span>Sous-total</span>
+            <span>{{subTotal | number:'1.2-2'}} TND</span>
+          </div>
+          <div>
+            <span>Livraison</span>
+            <span style="color:green">{{delivery}}</span>
+          </div>
+          <div>
+            <span>Total</span>
+            <span>{{total | number:'1.2-2'}} TND</span>
+          </div>
+          <button class="checkout-btn" (click)="goToCheckout()">Commander</button>
+        </div>
+      </div>
+    }
+  </div>
+}

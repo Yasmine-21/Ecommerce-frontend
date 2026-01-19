@@ -1,0 +1,46 @@
+<div class="page-auth">
+  <div class="auth-container">
+
+    <!-- Onglets -->
+    <div class="tabs">
+      <a routerLink="/login" routerLinkActive="active">Connexion</a>
+      <a routerLink="/register" routerLinkActive="active">Inscription</a>
+    </div>
+
+    <h2>Connexion</h2>
+    <p>Connectez-vous à votre compte</p>
+
+    
+    <form (ngSubmit)="onLogin()">
+      
+      
+      <label for="email">Email</label>
+      <input
+        type="email"
+        id="email"
+        placeholder="votre@email.com"
+        required
+        [(ngModel)]="login.email"
+        name="email"
+      />
+
+      
+      <label for="password">Mot de passe</label>
+      <input
+        type="password"
+        id="password"
+        placeholder="********"
+        required
+        [(ngModel)]="login.password"
+        name="password"
+      />
+
+      
+      <button type="submit">Se connecter</button>
+    </form>
+
+    <!-- Lien retour accueil -->
+    <a routerLink="/" class="back-home">← Retour à l'accueil</a>
+
+  </div>
+</div>

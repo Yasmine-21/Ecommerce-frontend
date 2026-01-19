@@ -1,0 +1,48 @@
+<div class="category-container">
+  <div class="header">
+    <div class="title-block">
+      <h2>Gestion des Catégories</h2>
+      <p class="subtitle">Organiser vos produits par catégorie</p>
+    </div>
+  </div>
+
+  
+  <div class="form">
+    <input
+      [(ngModel)]="categoryName"
+      name="categoryName"
+      placeholder="Nom de la catégorie"
+      class="form-control"
+    />
+
+    @if (editId == null) {
+      <button type="button" class="btn-submit" (click)="addCategory()">Ajouter</button>
+    }
+
+    @if (editId !== null) {
+      <button type="button" class="btn-submit" (click)="updateCategory()">Modifier</button>
+      <button type="button" class="btn-cancel" (click)="resetForm()">Annuler</button>
+    }
+  </div>
+
+  
+  <table class="category-table">
+    <thead>
+      <tr>
+        <th>Nom</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (cat of categories; track cat.id) {
+        <tr>
+          <td>{{ cat.nameCat }}</td>
+          <td class="actions-cell">
+            <button class="action-btn edit" (click)="editCategory(cat)">✏️</button>
+            <button class="action-btn delete" (click)="deleteCategory(cat.id)">🗑️</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

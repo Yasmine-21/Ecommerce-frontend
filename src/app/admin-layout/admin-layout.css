@@ -1,0 +1,107 @@
+.dashboard-container {
+  font-family: 'Segoe UI', sans-serif;
+  padding: 2rem 6rem;
+  background-color: #fdfaf6;
+  color: #333;
+}
+
+/* En-tête */
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboard-title {
+  font-size: 2.5rem;
+  margin: 0;
+  color: #6c4f3d;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  color: #777;
+  margin-top: 4px;
+}
+
+/* Bouton déconnexion */
+.logout-btn {
+  background-color: #dc3545;
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  background-color: #c82333;
+}
+
+/* Cartes de métriques */
+.metrics {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.metric-card {
+  flex: 1;
+  min-width: 250px;
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.metric-card h3 {
+  margin-bottom: 0.5rem;
+  color:#A0826D;
+}
+
+.metric-card p {
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.metric-card span {
+  display: block;
+  font-size: 0.9rem;
+  color: #777;
+}
+
+/* Onglets */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.tab {
+  padding: 0.5rem 1rem;
+  background-color: #eee;
+  border-radius: 4px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+}
+
+.tab:hover {
+  background-color: #ddd;
+}
+
+.tab.active {
+  background-color: #6c4f3d;
+  color: #fff;
+}

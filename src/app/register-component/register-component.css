@@ -1,0 +1,89 @@
+.page-auth {
+  min-height: 100vh;
+  display: flex;
+  align-items: flex-start;  
+  padding-top: 150px;     
+  justify-content: center; 
+ 
+}
+.auth-container {
+  max-width: 480px;        /* ⬅️ plus large */
+  width: 100%;
+  padding: 3rem;          /* ⬅️ plus d’espace intérieur */
+  background: linear-gradient(to bottom right, #fdf6f0, #f7e9e1);
+  border-radius: 14px;
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1); /* ⬅️ effet carte */
+}
+
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.tabs a {
+  padding: 0.5rem 1rem;
+  text-decoration: none;
+  color: #5c3d2e;
+  border-bottom: 2px solid transparent;
+}
+
+.tabs a.active {
+  border-bottom: 2px solid #5c3d2e;
+  font-weight: bold;
+}
+
+form {
+  
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+ 
+}
+form label {
+  text-align: left;
+  font-size: 0.9rem;
+  color: #5c3d2e;
+  font-weight: 500;
+  padding-left: 8px; 
+}
+
+
+input {
+  padding: 0.8rem;     
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  background-color: #a0522d;
+  color: white;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+  transition: background 0.3s;
+}
+
+button:hover {
+  background-color: #7a3e1f;
+}
+
+.demo {
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  color: #888;
+}
+
+.back-home {
+  display: block;
+  margin-top: 2rem;
+  color: #5c3d2e;
+  text-decoration: none;
+}

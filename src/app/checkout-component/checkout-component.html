@@ -1,0 +1,88 @@
+<div class="checkout-overlay">
+  <div class="checkout-container">
+
+    <button class="close-btn" (click)="cancel()">✕</button>
+
+    <h2>📦 Informations de livraison</h2>
+    <p class="subtitle">
+      Veuillez renseigner vos coordonnées. Paiement à la livraison.
+    </p>
+     
+    <form (ngSubmit)="submitOrder()" #orderForm="ngForm">
+
+      <!-- Récapitulatif -->
+      <div class="card recap">
+        <h3>📦 Récapitulatif de commande</h3>
+
+        @for (p of cart; track p.id) {
+          <div class="recap-item">
+            <span>{{ p.name }} × {{ p.quantity }}</span>
+            <span>{{ p.price * p.quantity | number:'1.2-2' }} TND</span>
+          </div>
+        }
+
+        <div class="total">
+          Total : {{ total | number:'1.2-2' }} TND
+        </div>
+      </div>
+
+      <!-- Infos client -->
+      <div class="card">
+
+        <!-- Nom complet (pleine largeur) -->
+        <div class="field">
+          <label>Nom complet </label>
+          <input type="text" name="nameU" [(ngModel)]="order.nameU" required />
+        </div>
+
+        <!-- Téléphone + Email -->
+        <div class="row">
+          <div class="field">
+            <label>Téléphone </label>
+            <input type="tel" name="phone" [(ngModel)]="order.phone" required />
+          </div>
+
+          <div class="field">
+            <label>Email (optionnel)</label>
+            <input type="email" name="email" [(ngModel)]="order.email" required />
+            <small>Confirmation si fourni</small>
+          </div>
+        </div>
+
+        <!-- Adresse (pleine largeur) -->
+        <div class="field">
+          <label>Adresse complète </label>
+          <input type="text" name="address" [(ngModel)]="order.address" required />
+        </div>
+
+        <!-- Ville + Code postal -->
+        <div class="row">
+          <div class="field">
+            <label>Ville </label>
+            <input type="text" name="city" [(ngModel)]="order.city" required />
+          </div>
+
+          <div class="field">
+            <label>Code postal *</label>
+            <input type="text" name="postalCode" [(ngModel)]="order.postalCode" required />
+          </div>
+        </div>
+
+      </div>
+
+      
+      <div class="card payment">
+        <h3>💰 Mode de paiement</h3>
+        <p>Paiement à la livraison (espèces) • Livraison gratuite partout en Tunisie</p>
+      </div>
+
+     
+      <div class="actions">
+        <button type="button" class="btn-outline" (click)="cancel()">Annuler</button>
+        <button type="submit" class="btn-primary">Commander</button>
+      </div>
+
+    </form>
+   
+  </div>
+</div>

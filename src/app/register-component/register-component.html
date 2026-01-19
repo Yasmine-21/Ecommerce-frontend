@@ -1,0 +1,53 @@
+<div class="page-auth">
+  <div class="auth-container">
+    <div class="tabs">
+      <a routerLink="/login" routerLinkActive="active">Connexion</a>
+      <a routerLink="/register" routerLinkActive="active">Inscription</a>
+    </div>
+
+    <h2>Inscription</h2>
+    <p>Créez votre compte</p>
+
+    <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+      
+      <label>Nom complet *</label>
+      <input 
+        type="text" 
+        placeholder="Votre nom complet"  
+        required
+        minlength="3"
+        name="nameU"
+        [(ngModel)]="user.nameU" 
+      />
+
+      <label>Email *</label>
+      <input 
+        type="email" 
+        placeholder="votre@email.com" 
+        required
+        email
+        name="email"
+        [(ngModel)]="user.email" 
+      />
+
+      <label>Mot de passe *</label>
+      <input 
+        type="password" 
+        placeholder="********" 
+        required
+        minlength="6"
+        name="password"
+        [(ngModel)]="user.password" 
+      />
+
+      
+      <button 
+        type="submit" 
+        [disabled]="!registerForm.form.valid || isLoading">
+        {{ isLoading ? ' Inscription en cours...' : 'S\'inscrire' }}
+      </button>
+    </form>
+
+    <a routerLink="/" class="back-home">← Retour à l'accueil</a>
+  </div>
+</div>

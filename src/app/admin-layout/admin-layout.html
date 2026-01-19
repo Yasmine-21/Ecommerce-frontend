@@ -1,0 +1,37 @@
+<div class="dashboard-container">
+  <!-- En-tête avec titre et bouton déconnexion -->
+  <div class="dashboard-header">
+    <div class="title-block">
+      <h2 class="dashboard-title">Tableau de bord</h2>
+      <p class="subtitle">Administration - Pour Elles by BM</p>
+    </div>
+    <button class="logout-btn" (click)="logout()">Déconnexion</button>
+  </div>
+
+  <!-- Cartes de métriques -->
+  @if (orderStats$ | async; as stats) {
+    <div class="metrics">
+      <div class="metric-card">
+        <h3>Total Produits</h3>
+        <p>{{ getTotalProducts() }}</p>
+      </div>
+      <div class="metric-card">
+        <h3>Commandes</h3>
+        <p class="stat-number">{{ stats.totalOrders }}</p>
+      </div>
+      <div class="metric-card">
+        <h3>Revenu Total</h3>
+        <p class="stat-number">{{ stats.totalRevenue | number:'1.2-2' }} TND</p>
+      </div>
+    </div>
+  }
+
+  <!-- Onglets -->
+  <div class="tabs">
+    <a class="tab" routerLink="products" routerLinkActive="active">Produits</a>
+    <a class="tab" routerLink="categories" routerLinkActive="active">Catégories</a>
+    <a class="tab" routerLink="orders" routerLinkActive="active">Commandes</a>
+  </div>
+</div>
+
+<router-outlet></router-outlet>

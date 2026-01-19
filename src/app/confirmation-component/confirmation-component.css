@@ -1,0 +1,28 @@
+.confirmation-card {
+  max-width: 600px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background: #fffaf5;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: #3e2f1c;
+}
+
+.details {
+  margin-top: 1.5rem;
+  text-align: left;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+button {
+  margin-top: 2rem;
+  padding: 10px 20px;
+  background: #8b5e3c;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}

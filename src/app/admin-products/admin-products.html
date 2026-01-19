@@ -1,0 +1,113 @@
+<div class="product-container">
+  <h2 class="section-title">Gestion des Produits</h2>
+  <p class="section-subtitle">Gérer votre catalogue de produits</p>
+
+  <form (ngSubmit)="saveProduct()" class="product-form">
+    <!-- Ligne 1 : 3 champs -->
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Nom du produit"
+      [(ngModel)]="product.namePr"
+      name="namePr"
+      required
+    />
+
+    <input
+      type="number"
+      class="form-control"
+      placeholder="Prix (TND)"
+      [(ngModel)]="product.price"
+      name="price"
+      min="0"
+      required
+    />
+
+    <input 
+      type="number"
+      class="form-control"
+      placeholder="Quantité en stock" 
+      [(ngModel)]="product.quantityStock" 
+      name="quantityStock" 
+      min="0" 
+      required 
+    />
+
+    <!-- Ligne 2 : 3 champs -->
+    <select
+      class="form-select"
+      [(ngModel)]="product.category.id"
+      name="category"
+      required
+    >
+      <option [ngValue]="0" disabled>-- Choisir une catégorie --</option>
+      @for (cat of categories; track cat.id) {
+        <option [ngValue]="cat.id">{{ cat.nameCat }}</option>
+      }
+    </select>
+
+    <input 
+      type="file" 
+      class="form-control"
+      (change)="onFileSelected($event)" 
+      accept="image/*" 
+    />
+
+    <textarea 
+      class="form-control" 
+      placeholder="Description" 
+      [(ngModel)]="product.description" 
+      name="description"
+      rows="1"
+    ></textarea>
+
+    <!-- Boutons -->
+    <div class="form-buttons">
+      @if (isEdit) {
+        <button type="button" class="btn-cancel" (click)="resetForm()">
+          Annuler
+        </button>
+      }
+      <button type="submit" class="btn-submit">
+        {{ isEdit ? 'Modifier' : 'Ajouter' }}
+      </button>
+    </div>
+  </form>
+
+  <table class="product-table">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Nom</th>
+        <th>Catégorie</th>
+        <th>Prix</th>
+        <th>Stock</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of products; track p.id) {
+        <tr>
+          <td>
+            <img 
+              *ngIf="p.imageUrl" 
+              [src]="'http://localhost:8080' + p.imageUrl" 
+              alt="{{ p.namePr }}" 
+              class="product-thumbnail" 
+            />
+          </td>
+          <td>{{ p.namePr }}</td>
+          <td>{{ p.category?.nameCat }}</td>
+          <td>{{ p.price }} TND</td>
+          <td>{{ p.quantityStock }}</td>
+          <td class="product-description-cell">{{ p.description }}</td>
+          <td>
+            <button class="action-btn edit" (click)="editProduct(p)" title="Modifier">✏️</button>
+            <button class="action-btn delete" (click)="deleteProduct(p.id)" title="Supprimer">🗑️</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

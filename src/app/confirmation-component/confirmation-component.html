@@ -1,0 +1,15 @@
+<div class="confirmation-card">
+  <h2>Commande confirmée !</h2>
+  <p>Merci pour votre commande, {{ name }}.</p>
+  <p>Nous vous contacterons au {{ phone }} pour confirmer la livraison.</p>
+
+  <div class="details">
+    <p><strong>Numéro de commande :</strong> {{ orderNumber }}</p>
+    <p><strong>Total :</strong> {{ total | number:'1.2-2' }} TND</p>
+    <p><strong>Livraison :</strong> Gratuite</p>
+    <p><strong>Paiement :</strong> À la livraison</p>
+    <p><strong>Délai estimé :</strong> 2–4 jours</p>
+  </div>
+
+  <button (click)="goToHome()">Retour à l'accueil</button>
+</div>

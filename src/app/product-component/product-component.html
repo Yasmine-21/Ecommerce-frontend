@@ -1,0 +1,24 @@
+<div class="products">
+  @for (p of products; track p.id) {
+    <div class="product-card">
+      <!-- Image du produit -->
+      <div class="image-container">
+        @if (p.imageUrl) {
+          <img [src]="p.imageUrl" alt="{{ p.namePr }}" class="product-image"/>
+        }
+      </div>
+
+      <!-- Informations produit -->
+      <div class="product-info">
+        <h4 class="product-name">{{ p.namePr }}</h4>
+        <p class="product-description">{{ p.description }}</p>
+        <p class="product-price">{{ p.price }}.00 TND</p>
+        
+        <button class="btn-cart" (click)="addToCart(p)">
+          <i class="fas fa-shopping-cart"></i>
+          Ajouter au panier
+        </button>
+      </div>
+    </div>
+  }
+</div>

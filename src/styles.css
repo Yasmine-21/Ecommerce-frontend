@@ -1,1 +1,14 @@
-/* You can add global styles to this file, and also import other style files */
+
+html, body {
+ 
+  height: auto;
+  min-height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: #fdfaf6; /* beige clair */
+  color: #3e2f2f; /* texte foncé */
+}
+

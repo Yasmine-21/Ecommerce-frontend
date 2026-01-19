@@ -1,0 +1,56 @@
+<div class="orders-container">
+  <h2 class="section-title">Gestion des Commandes</h2>
+  <p class="section-subtitle">Suivre et gérer toutes les commandes clients</p>
+
+ 
+
+  <!-- Tableau des commandes -->
+  <div class="table-wrapper">
+    <table class="orders-table">
+      <thead>
+        <tr>
+          <th>N° COMMANDE</th>
+          <th>CLIENT</th>
+          <th>EMAIL</th>
+          <th>DATE</th>
+          <th>ARTICLES</th>
+          <th>PRODUITS</th>
+          <th>TOTAL</th>
+         
+        </tr>
+      </thead>
+      <tbody>
+        @for (order of orders; track order.id) {
+          <tr>
+            <td class="order-id">#{{ order.id }}</td>
+            <td class="client-name">{{ order.user?.nameU }} </td>
+            <td class="email">{{ order.user?.email }}</td>
+            <td>{{ formatDate(order.dateOr) }}</td>
+            <td class="items-count">
+              <span class="badge">{{ getItemsCount(order) }} articles</span>
+            </td>
+            <td>
+              <div class="products-list">
+                @for (item of order.orderItems; track item.id) {
+                  <div class="product-item">
+                    <span class="product-name">{{ item.product?.namePr }}</span>
+                    <span class="quantity">x{{ item.quantity }}</span>
+                    <span class="item-price">{{ (item.product?.price * item.quantity) | number:'1.2-2' }} TND</span>
+                  </div>
+                }
+              </div>
+            </td>
+            <td class="amount">{{ order.totale | number:'1.2-2' }} TND</td>
+           
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="8" class="empty-state">
+              Aucune commande trouvée
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
